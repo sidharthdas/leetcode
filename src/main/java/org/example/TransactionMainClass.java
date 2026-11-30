@@ -56,7 +56,43 @@ public class TransactionMainClass {
 
         //System.out.println(longestBalanced("abbac"));
 
-        System.out.println(queryString("110101011011000011011111000000", 15));
+        //System.out.println(queryString("110101011011000011011111000000", 15));
+
+        System.out.println(findMirrorException(new int[]{19,18,18,18,91}));
+
+    }
+
+    public static int findMirrorException(int[] nums) {
+
+        Set<Integer> set = Arrays.stream(nums)
+                .boxed()
+                .collect(Collectors.toSet());
+
+        for(int i : nums) {
+            String s = new StringBuilder(i+"").reverse().toString();
+            if(s.charAt(0) == '0') {
+                StringBuilder sb = new StringBuilder();
+                boolean flag = true;
+                for(char c : s.toCharArray()) {
+                    if(flag & c == '0') {
+                        continue;
+                    } else if(flag && c != '0') {
+                        flag = false;
+                        sb.append(c);
+                    }else {
+                        sb.append(c);
+                    }
+                }
+                if(!set.contains(Integer.parseInt(sb.toString()))) return i;
+
+            }
+            else {
+                if(!set.contains(Integer.parseInt(s))) return i;
+            }
+
+        }
+
+        return -1;
 
     }
 
