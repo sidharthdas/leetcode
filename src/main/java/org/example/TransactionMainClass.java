@@ -58,7 +58,35 @@ public class TransactionMainClass {
 
         //System.out.println(queryString("110101011011000011011111000000", 15));
 
-        System.out.println(findMirrorException(new int[]{19,18,18,18,91}));
+        //System.out.println(findMirrorException(new int[]{19, 18, 18, 18, 91}));
+
+        System.out.println(Arrays.toString(simulateArray(new int[]{3, 1, 2, 4, 2}, 1)));
+
+    }
+
+    public static int[] simulateArray(int[] nums, int k) {
+
+        int[] copy = Arrays.copyOf(nums, nums.length);
+
+        for (int i = 0; i < k; i++) {
+            int len = copy.length;
+
+            for (int i1 = 0; i1 < len; i1++) {
+                if (i1 > 0 && nums[i1] > nums[i1 - 1]) {
+                    copy[i1] = copy[i1] + 1;
+                }
+                if (i1 < len - 1 && nums[i1] <= nums[i1 + 1]) {
+                    copy[i1] = copy[i1] - 1;
+
+                }
+            }
+
+            nums = Arrays.copyOf(copy, len);
+
+
+        }
+
+        return nums;
 
     }
 
@@ -68,26 +96,25 @@ public class TransactionMainClass {
                 .boxed()
                 .collect(Collectors.toSet());
 
-        for(int i : nums) {
-            String s = new StringBuilder(i+"").reverse().toString();
-            if(s.charAt(0) == '0') {
+        for (int i : nums) {
+            String s = new StringBuilder(i + "").reverse().toString();
+            if (s.charAt(0) == '0') {
                 StringBuilder sb = new StringBuilder();
                 boolean flag = true;
-                for(char c : s.toCharArray()) {
-                    if(flag & c == '0') {
+                for (char c : s.toCharArray()) {
+                    if (flag & c == '0') {
                         continue;
-                    } else if(flag && c != '0') {
+                    } else if (flag && c != '0') {
                         flag = false;
                         sb.append(c);
-                    }else {
+                    } else {
                         sb.append(c);
                     }
                 }
-                if(!set.contains(Integer.parseInt(sb.toString()))) return i;
+                if (!set.contains(Integer.parseInt(sb.toString()))) return i;
 
-            }
-            else {
-                if(!set.contains(Integer.parseInt(s))) return i;
+            } else {
+                if (!set.contains(Integer.parseInt(s))) return i;
             }
 
         }
