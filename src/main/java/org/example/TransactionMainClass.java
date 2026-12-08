@@ -60,7 +60,31 @@ public class TransactionMainClass {
 
         //System.out.println(findMirrorException(new int[]{19, 18, 18, 18, 91}));
 
-        System.out.println(Arrays.toString(simulateArray(new int[]{3, 1, 2, 4, 2}, 1)));
+        //System.out.println(Arrays.toString(simulateArray(new int[]{3, 1, 2, 4, 2}, 1)));
+
+        System.out.println(maximumLength("aaaa"));
+
+    }
+
+    public static int maximumLength(String s) {
+
+        Map<String, Integer> map = new HashMap<>();
+        int len = s.length();
+
+        for(int i = 0; i < len; i++) {
+            StringBuilder stringBuilder = new StringBuilder();
+            for(int j = i; j < len; j++) {
+                stringBuilder.append(s.charAt(j));
+                map.put(stringBuilder.toString(), map.getOrDefault(stringBuilder.toString(), 0) +1);
+            }
+        }
+
+        return map.entrySet()
+                .stream()
+                .filter(x -> x.getValue() >= 3 && Arrays.stream(x.getKey().split("")).collect(Collectors.toSet()).size() == 1)
+                .map(x -> x.getKey().length()).min(Comparator.reverseOrder())
+                .orElse(-1);
+
 
     }
 
