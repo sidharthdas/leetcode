@@ -62,8 +62,34 @@ public class TransactionMainClass {
 
         //System.out.println(Arrays.toString(simulateArray(new int[]{3, 1, 2, 4, 2}, 1)));
 
-        System.out.println(maximumLength("aaaa"));
+        //System.out.println(maximumLength("aaaa"));
 
+        System.out.println(numberOfSubstrings("00011"));
+
+    }
+
+    /*You are given a binary string s.
+Return the number of substrings with dominant ones.
+A string has dominant ones if the number of ones in the string is greater than or equal to the square of the number of zeros in the string.
+*/
+    public static int numberOfSubstrings(String s) {
+
+        int len = s.length();
+        int count = 0;
+
+        for(int i = 0; i < len; i++) {
+            int oneCount = 0;
+            int zeroCount = 0;
+            for (int j = i; j < len; j++) {
+                if(s.charAt(j) == '0') zeroCount++;
+                else oneCount++;
+
+                if(oneCount >= (zeroCount * zeroCount)) count++;
+
+            }
+        }
+
+        return count;
     }
 
     public static int maximumLength(String s) {
