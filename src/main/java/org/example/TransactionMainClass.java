@@ -69,6 +69,15 @@ public class TransactionMainClass {
 
     }
 
+    public int longestGoodSubsequence(int[] nums) {
+        int len = nums.length;
+
+        if(len % 2 != 0) return (len/2) + 1;
+
+        return len/2;
+
+    }
+
     public static int lengthOfLIS(int[] nums) {
 
         int len = nums.length;
