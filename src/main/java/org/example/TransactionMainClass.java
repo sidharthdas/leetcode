@@ -64,8 +64,31 @@ public class TransactionMainClass {
 
         //System.out.println(maximumLength("aaaa"));
 
-        System.out.println(numberOfSubstrings("00011"));
+        //System.out.println(numberOfSubstrings("00011"));
+        System.out.println(lengthOfLIS(new int[]{10,9,2,5,3,7,101,18}));
 
+    }
+
+    public static int lengthOfLIS(int[] nums) {
+
+        int len = nums.length;
+
+        int maxCount = 0;
+
+        for(int i = 0; i < len; i++){
+            int count = 0;
+            int max = nums[i];
+            for(int j = i+1; j < len; j++) {
+                if(max < nums[j]) {
+                    count++;
+                    max = nums[j];
+                }
+            }
+
+            maxCount = Math.max(maxCount, count);
+        }
+
+        return maxCount;
     }
 
     /*You are given a binary string s.
